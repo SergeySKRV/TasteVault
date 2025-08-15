@@ -13,6 +13,9 @@ struct AddRecipeView: View {
     @State private var steps = ""
     @State private var prepTime = ""
     @State private var imageUrl = ""
+    @State private var selectedCategory = RecipeCategory.other
+    @State private var newTag = ""
+    @State private var tags: [String] = []
     
     init(onSave: @escaping (Recipe) -> Void,
          onUpdate: @escaping (Recipe, Int) -> Void = { _, _ in },
@@ -31,6 +34,8 @@ struct AddRecipeView: View {
             self._steps = State(initialValue: recipe.steps.joined(separator: "\n"))
             self._prepTime = State(initialValue: "\(recipe.prepTime)")
             self._imageUrl = State(initialValue: recipe.imageUrl ?? "")
+            self._selectedCategory = State(initialValue: recipe.category)
+            self._tags = State(initialValue: recipe.tags)
         }
     }
     
@@ -42,6 +47,13 @@ struct AddRecipeView: View {
                     
                     TextField("Время приготовления (мин)", text: $prepTime)
                         .keyboardType(.numberPad)
+                    
+                    Picker("Категория", selection: $selectedCategory) {
+                        ForEach(RecipeCategory.allCases, id: \.self) { category in
+                            Text(category.rawValue).tag(category)
+                        }
+                    }
+                    .pickerStyle(MenuPickerStyle())
                     
                     TextField("URL изображения (опционально)", text: $imageUrl)
                         .keyboardType(.URL)
@@ -64,6 +76,40 @@ struct AddRecipeView: View {
                                 .stroke(Color.gray.opacity(0.3), lineWidth: 1)
                         )
                 }
+                
+                Section(header: Text("Теги")) {
+                    HStack {
+                        TextField("Добавить тег", text: $newTag)
+                            .textFieldStyle(RoundedBorderTextFieldStyle())
+                        Button("Добавить") {
+                            addTag()
+                        }
+                        .disabled(newTag.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                    
+                    if !tags.isEmpty {
+                        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+                            ForEach(tags, id: \.self) { tag in
+                                HStack {
+                                    Text(tag)
+                                        .padding(.horizontal, 10)
+                                        .padding(.vertical, 6)
+                                        .background(Color.blue.opacity(0.1))
+                                        .cornerRadius(12)
+                                    Spacer()
+                                    Button("✕") {
+                                        removeTag(tag)
+                                    }
+                                    .buttonStyle(.borderless)
+                                    .foregroundColor(.red)
+                                    .font(.system(size: 14, weight: .bold))
+                                }
+                                .padding(.horizontal, 4)
+                            }
+                        }
+                        .padding(.top, 4)
+                    }
+                }
             }
             .navigationTitle(isEditing ? "Редактировать рецепт" : "Новый рецепт")
             .navigationBarItems(
@@ -78,6 +124,18 @@ struct AddRecipeView: View {
         }
     }
     
+    private func addTag() {
+        let trimmedTag = newTag.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmedTag.isEmpty && !tags.contains(trimmedTag) {
+            tags.append(trimmedTag)
+            newTag = ""
+        }
+    }
+    
+    private func removeTag(_ tag: String) {
+        tags.removeAll { $0 == tag }
+    }
+    
     private func saveRecipe() {
         let ingredientsArray = ingredients.components(separatedBy: "\n").filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         let stepsArray = steps.components(separatedBy: "\n").filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
@@ -90,13 +148,17 @@ struct AddRecipeView: View {
             ingredients: ingredientsArray,
             steps: stepsArray,
             prepTime: prepTimeValue,
-            imageUrl: imageUrlValue
+            imageUrl: imageUrlValue,
+            category: selectedCategory
         )
         
+        var recipeWithTags = newRecipe
+        recipeWithTags.tags = tags
+        
         if isEditing, let index = editIndex {
-            onUpdate(newRecipe, index)
+            onUpdate(recipeWithTags, index)
         } else {
-            onSave(newRecipe)
+            onSave(recipeWithTags)
         }
         presentationMode.wrappedValue.dismiss()
     }

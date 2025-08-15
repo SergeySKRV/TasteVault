@@ -15,6 +15,7 @@
 		90A90DDC2E4F662A00D600D5 /* RecipeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DDB2E4F662A00D600D5 /* RecipeListView.swift */; };
 		90A90DDE2E4F664E00D600D5 /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DDD2E4F664E00D600D5 /* RecipeDetailView.swift */; };
 		90A90DE02E4F666F00D600D5 /* AddRecipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DDF2E4F666E00D600D5 /* AddRecipeView.swift */; };
+		90A90DE22E4F784500D600D5 /* FilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DE12E4F784500D600D5 /* FilterView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +28,7 @@
 		90A90DDB2E4F662A00D600D5 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
 		90A90DDD2E4F664E00D600D5 /* RecipeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailView.swift; sourceTree = "<group>"; };
 		90A90DDF2E4F666E00D600D5 /* AddRecipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRecipeView.swift; sourceTree = "<group>"; };
+		90A90DE12E4F784500D600D5 /* FilterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +93,7 @@
 				90A90DDB2E4F662A00D600D5 /* RecipeListView.swift */,
 				90A90DDD2E4F664E00D600D5 /* RecipeDetailView.swift */,
 				90A90DDF2E4F666E00D600D5 /* AddRecipeView.swift */,
+				90A90DE12E4F784500D600D5 /* FilterView.swift */,
 			);
 			path = VIews;
 			sourceTree = "<group>";
@@ -171,6 +174,7 @@
 				90A90DD92E4F65F300D600D5 /* RecipeViewModel.swift in Sources */,
 				90A90DDE2E4F664E00D600D5 /* RecipeDetailView.swift in Sources */,
 				90A90DD62E4F65B800D600D5 /* Recipe.swift in Sources */,
+				90A90DE22E4F784500D600D5 /* FilterView.swift in Sources */,
 				90A90DDC2E4F662A00D600D5 /* RecipeListView.swift in Sources */,
 				90A90DD12E4F658B00D600D5 /* ContentView.swift in Sources */,
 				90A90DD22E4F658B00D600D5 /* RecipeVaultApp.swift in Sources */,

@@ -3,15 +3,25 @@ import SwiftUI
 struct RecipeDetailView: View {
     let recipe: Recipe
     @State private var showingEditSheet = false
+    @State private var showingShoppingList = false
     @EnvironmentObject var viewModel: RecipeViewModel
     
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(recipe.title)
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
+                    HStack {
+                        Text(recipe.title)
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                        Spacer()
+                        Button(action: {
+                            viewModel.toggleFavorite(for: recipe.id)
+                        }) {
+                            Image(systemName: recipe.isFavorite ? "star.fill" : "star")
+                                .foregroundColor(recipe.isFavorite ? .yellow : .gray)
+                        }
+                    }
                     
                     HStack {
                         Image(systemName: "clock")
@@ -21,6 +31,14 @@ struct RecipeDetailView: View {
                         
                         Image(systemName: "person")
                         Text("1 порция")
+                        
+                        Spacer()
+                        
+                        Text(recipe.category.rawValue)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(Color.blue.opacity(0.1))
+                            .cornerRadius(4)
                     }
                     .font(.caption)
                     .foregroundColor(.secondary)
@@ -43,6 +61,27 @@ struct RecipeDetailView: View {
                     }
                     .frame(height: 200)
                     .cornerRadius(8)
+                }
+                
+                if !recipe.tags.isEmpty {
+                    HStack {
+                        Text("Теги:")
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                        Spacer()
+                    }
+                    .padding(.bottom, 4)
+                    
+                    LazyHStack(spacing: 8) {
+                        ForEach(recipe.tags, id: \.self) { tag in
+                            Text("#\(tag)")
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Color.green.opacity(0.1))
+                                .cornerRadius(4)
+                        }
+                    }
+                    .padding(.bottom, 8)
                 }
                 
                 Divider()
@@ -85,6 +124,16 @@ struct RecipeDetailView: View {
                     }
                 }
                 
+                Button("Создать список покупок") {
+                    showingShoppingList = true
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.blue)
+                .foregroundColor(.white)
+                .cornerRadius(8)
+                .padding(.horizontal)
+                
                 Spacer()
             }
             .padding()
@@ -108,6 +157,55 @@ struct RecipeDetailView: View {
                 editIndex: viewModel.recipes.firstIndex(where: { $0.id == recipe.id })
             )
         }
+        .sheet(isPresented: $showingShoppingList) {
+            ShoppingListView(ingredients: recipe.ingredients, recipeTitle: recipe.title)
+        }
+    }
+}
+
+struct ShoppingListView: View {
+    let ingredients: [String]
+    let recipeTitle: String
+    @Environment(\.presentationMode) var presentationMode
+    
+    var body: some View {
+        NavigationView {
+            VStack {
+                List {
+                    ForEach(ingredients, id: \.self) { ingredient in
+                        HStack {
+                            Image(systemName: "checkmark.circle")
+                                .foregroundColor(.green)
+                            Text(ingredient)
+                                .foregroundColor(.primary)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                }
+                .listStyle(PlainListStyle())
+                
+                Button("Скопировать в буфер обмена") {
+                    copyToClipboard()
+                }
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(8)
+                .padding(.horizontal)
+                .padding(.top, 8)
+            }
+            .navigationTitle("Список покупок: \(recipeTitle)")
+            .navigationBarItems(
+                trailing: Button("Закрыть") {
+                    presentationMode.wrappedValue.dismiss()
+                }
+            )
+        }
+    }
+    
+    private func copyToClipboard() {
+        let clipboardText = ingredients.joined(separator: "\n")
+        UIPasteboard.general.string = clipboardText
     }
 }
 
@@ -117,7 +215,8 @@ struct RecipeDetailView_Previews: PreviewProvider {
             title: "Паста Карбонара",
             ingredients: ["Макароны", "Яйца", "Бекон", "Сыр пармезан", "Чеснок"],
             steps: ["Варим макароны", "Обжариваем бекон", "Смешиваем яйца и сыр", "Смешиваем все вместе"],
-            prepTime: 25
+            prepTime: 25,
+            category: .dinner
         ))
     }
 }
