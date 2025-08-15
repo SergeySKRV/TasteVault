@@ -6,17 +6,28 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXFileReference section */
-		90A90DBF2E4F657200D600D5 /* RecipeVault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecipeVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
-/* End PBXFileReference section */
+/* Begin PBXBuildFile section */
+		90A90DD12E4F658B00D600D5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DCE2E4F658B00D600D5 /* ContentView.swift */; };
+		90A90DD22E4F658B00D600D5 /* RecipeVaultApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DCF2E4F658B00D600D5 /* RecipeVaultApp.swift */; };
+		90A90DD32E4F658C00D600D5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90A90DCD2E4F658B00D600D5 /* Assets.xcassets */; };
+		90A90DD62E4F65B800D600D5 /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DD52E4F65B800D600D5 /* Recipe.swift */; };
+		90A90DD92E4F65F300D600D5 /* RecipeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DD82E4F65F300D600D5 /* RecipeViewModel.swift */; };
+		90A90DDC2E4F662A00D600D5 /* RecipeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DDB2E4F662A00D600D5 /* RecipeListView.swift */; };
+		90A90DDE2E4F664E00D600D5 /* RecipeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DDD2E4F664E00D600D5 /* RecipeDetailView.swift */; };
+		90A90DE02E4F666F00D600D5 /* AddRecipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A90DDF2E4F666E00D600D5 /* AddRecipeView.swift */; };
+/* End PBXBuildFile section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		90A90DC12E4F657200D600D5 /* RecipeVault */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = RecipeVault;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
+/* Begin PBXFileReference section */
+		90A90DBF2E4F657200D600D5 /* TasteVault.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TasteVault.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		90A90DCD2E4F658B00D600D5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		90A90DCE2E4F658B00D600D5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		90A90DCF2E4F658B00D600D5 /* RecipeVaultApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeVaultApp.swift; sourceTree = "<group>"; };
+		90A90DD52E4F65B800D600D5 /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
+		90A90DD82E4F65F300D600D5 /* RecipeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeViewModel.swift; sourceTree = "<group>"; };
+		90A90DDB2E4F662A00D600D5 /* RecipeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
+		90A90DDD2E4F664E00D600D5 /* RecipeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailView.swift; sourceTree = "<group>"; };
+		90A90DDF2E4F666E00D600D5 /* AddRecipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRecipeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		90A90DBC2E4F657200D600D5 /* Frameworks */ = {
@@ -32,7 +43,7 @@
 		90A90DB62E4F657200D600D5 = {
 			isa = PBXGroup;
 			children = (
-				90A90DC12E4F657200D600D5 /* RecipeVault */,
+				90A90DD02E4F658B00D600D5 /* TasteVault */,
 				90A90DC02E4F657200D600D5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,17 +51,56 @@
 		90A90DC02E4F657200D600D5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				90A90DBF2E4F657200D600D5 /* RecipeVault.app */,
+				90A90DBF2E4F657200D600D5 /* TasteVault.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		90A90DD02E4F658B00D600D5 /* TasteVault */ = {
+			isa = PBXGroup;
+			children = (
+				90A90DDA2E4F661300D600D5 /* VIews */,
+				90A90DD72E4F65D000D600D5 /* ViewModels */,
+				90A90DD42E4F659600D600D5 /* Models */,
+				90A90DCD2E4F658B00D600D5 /* Assets.xcassets */,
+				90A90DCE2E4F658B00D600D5 /* ContentView.swift */,
+				90A90DCF2E4F658B00D600D5 /* RecipeVaultApp.swift */,
+			);
+			path = TasteVault;
+			sourceTree = "<group>";
+		};
+		90A90DD42E4F659600D600D5 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				90A90DD52E4F65B800D600D5 /* Recipe.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		90A90DD72E4F65D000D600D5 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				90A90DD82E4F65F300D600D5 /* RecipeViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		90A90DDA2E4F661300D600D5 /* VIews */ = {
+			isa = PBXGroup;
+			children = (
+				90A90DDB2E4F662A00D600D5 /* RecipeListView.swift */,
+				90A90DDD2E4F664E00D600D5 /* RecipeDetailView.swift */,
+				90A90DDF2E4F666E00D600D5 /* AddRecipeView.swift */,
+			);
+			path = VIews;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		90A90DBE2E4F657200D600D5 /* RecipeVault */ = {
+		90A90DBE2E4F657200D600D5 /* TasteVault */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 90A90DCA2E4F657300D600D5 /* Build configuration list for PBXNativeTarget "RecipeVault" */;
+			buildConfigurationList = 90A90DCA2E4F657300D600D5 /* Build configuration list for PBXNativeTarget "TasteVault" */;
 			buildPhases = (
 				90A90DBB2E4F657200D600D5 /* Sources */,
 				90A90DBC2E4F657200D600D5 /* Frameworks */,
@@ -60,14 +110,11 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				90A90DC12E4F657200D600D5 /* RecipeVault */,
-			);
-			name = RecipeVault;
+			name = TasteVault;
 			packageProductDependencies = (
 			);
 			productName = RecipeVault;
-			productReference = 90A90DBF2E4F657200D600D5 /* RecipeVault.app */;
+			productReference = 90A90DBF2E4F657200D600D5 /* TasteVault.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +132,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 90A90DBA2E4F657200D600D5 /* Build configuration list for PBXProject "RecipeVault" */;
+			buildConfigurationList = 90A90DBA2E4F657200D600D5 /* Build configuration list for PBXProject "TasteVault" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -99,7 +146,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				90A90DBE2E4F657200D600D5 /* RecipeVault */,
+				90A90DBE2E4F657200D600D5 /* TasteVault */,
 			);
 		};
 /* End PBXProject section */
@@ -109,6 +156,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				90A90DD32E4F658C00D600D5 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +167,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				90A90DE02E4F666F00D600D5 /* AddRecipeView.swift in Sources */,
+				90A90DD92E4F65F300D600D5 /* RecipeViewModel.swift in Sources */,
+				90A90DDE2E4F664E00D600D5 /* RecipeDetailView.swift in Sources */,
+				90A90DD62E4F65B800D600D5 /* Recipe.swift in Sources */,
+				90A90DDC2E4F662A00D600D5 /* RecipeListView.swift in Sources */,
+				90A90DD12E4F658B00D600D5 /* ContentView.swift in Sources */,
+				90A90DD22E4F658B00D600D5 /* RecipeVaultApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -261,6 +316,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -289,6 +345,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -305,7 +362,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		90A90DBA2E4F657200D600D5 /* Build configuration list for PBXProject "RecipeVault" */ = {
+		90A90DBA2E4F657200D600D5 /* Build configuration list for PBXProject "TasteVault" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				90A90DC82E4F657300D600D5 /* Debug */,
@@ -314,7 +371,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		90A90DCA2E4F657300D600D5 /* Build configuration list for PBXNativeTarget "RecipeVault" */ = {
+		90A90DCA2E4F657300D600D5 /* Build configuration list for PBXNativeTarget "TasteVault" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				90A90DCB2E4F657300D600D5 /* Debug */,
